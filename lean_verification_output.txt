@@ -1,0 +1,50 @@
+$ lean --version
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+$ lake build
+ℹ [1987/1991] Built Boson (7.9s)
+info: Boson.lean:89:0: 'Photon.laplace' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Boson.lean:90:0: 'Photon.reorder' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Boson.lean:91:0: 'Photon.iso_rest' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Boson.lean:92:0: 'Photon.mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Boson.lean:93:0: 'Photon.bessel' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1988/1991] Built Scalar (14s)
+info: Scalar.lean:372:0: 'spill_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Scalar.lean:373:0: 'projected_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Scalar.lean:374:0: 'normal_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Scalar.lean:375:0: 'small_amplitude' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Scalar.lean:376:0: 'constants' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Scalar.lean:377:0: 'phase_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Scalar.lean:378:0: 'weight_decreases' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Scalar.lean:379:0: 'gain_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Scalar.lean:380:0: 'peak_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Scalar.lean:381:0: 'amplified_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Scalar.lean:382:0: 'amplified_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Scalar.lean:383:0: 'high_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Scalar.lean:384:0: 'middle_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Scalar.lean:385:0: 'absorption' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Scalar.lean:386:0: 'rectangle_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Scalar.lean:387:0: 'rectangle_monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Scalar.lean:388:0: 'rectangle_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Scalar.lean:389:0: 'nonamplified' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Scalar.lean:390:0: 'compression_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Scalar.lean:391:0: 'nonamp_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Scalar.lean:392:0: 'amplified_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Scalar.lean:393:0: 'comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Scalar.lean:394:0: 'weighted_decreases' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Scalar.lean:395:0: 'normal_amplified' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Scalar.lean:396:0: 'gain_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Scalar.lean:397:0: 'row_penalty' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1990/1991] Built Optics (10s)
+info: Optics.lean:160:0: 'Photon.distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Optics.lean:161:0: 'Photon.simple' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Optics.lean:162:0: 'Photon.uniqueMinors' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Optics.lean:163:0: 'Photon.columnBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Optics.lean:164:0: 'Photon.bellBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Optics.lean:165:0: 'Photon.bellOutput' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Optics.lean:166:0: 'Photon.successBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (1991 jobs).
+$ lake env leanchecker --verbose Boson Optics Scalar
+replaying Scalar
+replaying Optics
+replaying Boson
+Checked 38 theorem reports and replayed 3 modules.

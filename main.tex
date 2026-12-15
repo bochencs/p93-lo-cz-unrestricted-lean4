@@ -1,0 +1,94 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=1in]{geometry}
+\title{A permanent bound for heralded controlled sign\\with three helper photons}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\noindent\textbf{Result and limitation.}
+For one prescribed three-click herald and an exact dual-rail controlled sign
+of amplitude $g$, the Lean theorem \texttt{Photon.successBound} gives
+\[
+  P=|g|^2\leq \frac{25}{(3+2\sqrt{2})^2}=0.735931\ldots .
+\]
+This holds for unrestricted helper mixing. It does not reach $2/27$ and
+does not settle Frontier 93. A separate scalar certificate has a stronger
+conclusion but requires additional estimates.
+
+\section*{Optical coordinates}
+Take a square complex matrix on an arbitrary finite mode set with orthonormal
+columns. Input and output ports are separate injections of seven labels.
+Labels $0,1$ and $2,3$ encode the two qubits; $4,5,6$ are the three occupied
+helpers on input and the three distinct single clicks on output. Other inputs
+are vacuum. Specifying all five output photons also specifies vacuum on every
+unlisted output. No constraint is imposed on rejected detection patterns.
+
+For five distinct occupied columns and an output list, use the permanent
+of the selected matrix. With occupation numbers $n_r$, division by
+$\sqrt{\prod_r n_r!}$ gives the normalized Fock amplitude. In the gate
+equations a repeated output is required to have zero amplitude, so the
+nonzero divisor is immaterial; every nonzero target is collision-free.
+
+Write $H_{ia}=(-1)^{ia}/\sqrt2$. Use Hadamard coordinates on both input
+qubits and on the second output qubit. This convention amounts to absorbing
+local balanced mixers into the unrestricted interferometer. The mixers do
+not touch helpers or clicks. Since $H^2=I$, the convention is reversible.
+For an ordered representative $r\leq s$ of a signal pair let $T_{rs,ab}$ be
+the corresponding permanent with physical input rails $a,2+b$. The predicate
+\texttt{ExactCZ} requires, for each logical input $i,j$,
+\[
+ \sum_{a,b} H_{ia}H_{jb} T_{rs,ab}=
+ \begin{cases}
+ g(-1)^{ij}H_{j,s-2},&r=i,\ s\geq 2,\\
+ 0,&\text{otherwise}.
+ \end{cases}
+\]
+Thus all ten pairs are tested, including double occupations. Summing the
+four input equations and dividing by two gives
+$T_{02,00}=T_{13,00}=g/\sqrt2$. Only these two consequences are used below.
+
+\newpage
+\section*{Ten four-photon minors}
+For $n$ orthonormal columns let $W(R)$ be the permanent on an ordered
+$n$-tuple of rows. Expanding the two permutation sums in $|W(R)|^2$ and
+summing independently over each row gives
+\[
+ \sum_R |W(R)|^2=\sum_{\sigma,\tau\in S_n}
+ \prod_{k=1}^n \delta_{\sigma(k),\tau(k)}=n! .
+\]
+The permanent is invariant under reordering. Consequently, for any collection
+of distinct collision-free occupations, summing one squared modulus per
+occupation gives at most one: each contributes exactly $n!$ ordered lists.
+These are \texttt{Photon.mass} and \texttt{Photon.bessel}.
+
+Fix physical input $00$ and let $U$ denote its five occupied columns. Take
+the two lists $(0,2,4,5,6)$ and $(1,3,4,5,6)$. Index by $b$ the ten ways to
+choose a list and mark one entry $r_b$. Delete that entry and column $k$
+to obtain a four-photon permanent $M_{bk}$. The ten reduced row sets are
+distinct: deleting a signal leaves one identifying signal, whereas deleting
+a click leaves both signals and identifies the missing click. Thus for each
+$k$, $\sum_b |M_{bk}|^2\leq 1$.
+
+Give the mark weight $w_b=1$ for a signal and $1/\sqrt2$ for a click.
+Each signal occurs once as a mark and each click twice. Hence
+$\sum_b w_b^2 |U_{r_b k}|^2\leq 1$ by column normalization. Expanding along
+each marked row, taking absolute values and using $2xy\leq x^2+y^2$ yields
+\begin{align*}
+ (4+3\sqrt2)|g|/\sqrt2
+ &\leq \sum_{k=1}^5\sum_b w_b |U_{r_b k}|\, |M_{bk}|\\
+ &\leq \tfrac12\sum_{k=1}^5\sum_b
+    \left(w_b^2 |U_{r_b k}|^2+|M_{bk}|^2\right)\leq 5 .
+\end{align*}
+Squaring gives the stated probability bound.
+
+\section*{Scope of the scalar certificate}
+The separate theorem \texttt{spill\_bound} combines amplified and
+nonamplified cases for ordered transmissions $0<x\leq y\leq r<1$.
+Under its explicit trace, compression and gain hypotheses it bounds the
+squared amplitude by a number strictly below $(272/1000)^2<2/27$.
+The supplied optical argument uses a monomial click-by-helper block.
+General unitary changes of helper basis need not preserve the occupation
+with one photon per mode. No reduction from the unrestricted optical
+predicate to these scalar hypotheses is asserted here.
+\end{document}
